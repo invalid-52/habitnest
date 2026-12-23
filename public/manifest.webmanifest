@@ -1,0 +1,30 @@
+{
+  "name": "habitnest",
+  "short_name": "habitnest",
+  "description": "Make a daily routine your own. Track habits, see your week and write a reflection with habitnest.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#3947f4",
+  "icons": [
+    {
+      "src": "./art/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./art/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./art/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

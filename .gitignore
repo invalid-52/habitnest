@@ -1,0 +1,52 @@
+# Dependencies, build output and local hosting
+node_modules/
+dist/
+build/
+coverage/
+.vercel/
+.vite/
+.cache/
+.ruff_cache/
+.npm/
+.venv/
+__pycache__/
+*.py[cod]
+test-results/
+playwright-report/
+
+# Local configuration and credentials
+.env
+.env.*
+*.local
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets/
+
+# Exports, original handoff and generated release artifacts
+/habitnest-Preview.html
+/habitnest-*.json
+/check-ins-*.csv
+/habitnest-weekly-*.png
+/habitnest-*-Prompt.md
+/handoff/original/
+/handoff/previews/
+/handoff/artwork/*.png
+*.zip
+*.tar.gz
+*.bak
+backups/
+
+# Editors and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*~
+tmp/

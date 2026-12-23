@@ -1,0 +1,99 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/Inter_400Regular.ttf');
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/Inter_700Bold.ttf');
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
+  font-family: Grotesk;
+  src: url('/fonts/SpaceGrotesk_700Bold.ttf');
+  font-display: swap;
+  font-weight: 700;
+}
+@font-face {
+  font-family: Mono;
+  src: url('/fonts/DMMono_400Regular.ttf');
+  font-display: swap;
+}
+:root,
+[data-palette='Daylight'] {
+  --display: Grotesk, Inter, sans-serif;
+  --sans: Inter, Arial, sans-serif;
+  --mono: Mono, monospace;
+  --round: 21px;
+  --ease: cubic-bezier(0.2, 0.78, 0.2, 1);
+  --bg: #f6f8fc;
+  --paper: #fff;
+  --ink: #101222;
+  --muted: #565e73;
+  --accent: #3947f4;
+  --wash: #e7ecff;
+  --line: #dfe3f0;
+  --dark: #101222;
+  --onDark: white;
+  --tone: #f1f4fc;
+  --onAccent: white;
+  --shadow: #1f286808;
+  --gold: #44cbb4;
+  --blue: #3244ee;
+  --hi: #888aff;
+  --brand-filter: none;
+  --glaze: #e4e9ff;
+}
+[data-palette='Meadow'] {
+  --bg: #f4fafa;
+  --paper: #fff;
+  --ink: #0c2133;
+  --muted: #45616c;
+  --accent: #00755f;
+  --wash: #d3f3ea;
+  --line: #c9e4de;
+  --dark: #0b2831;
+  --tone: #eff8f8;
+  --gold: #1cade4;
+  --blue: #00756b;
+  --hi: #1bc8a4;
+  --brand-filter: hue-rotate(-75deg) brightness(0.82);
+  --glaze: #ddfff2;
+}
+[data-palette='Blossom'] {
+  --bg: #f9f7ff;
+  --paper: #fff;
+  --ink: #1d102f;
+  --muted: #6a5c7f;
+  --accent: #7836e0;
+  --wash: #efe6ff;
+  --line: #e5def2;
+  --dark: #251338;
+  --tone: #f9f1ff;
+  --gold: #f753b9;
+  --blue: #682fca;
+  --hi: #c272ff;
+  --brand-filter: hue-rotate(33deg);
+  --glaze: #f7e3ff;
+}
+[data-palette='Midnight'] {
+  color-scheme: dark;
+  --bg: #0c0e18;
+  --paper: #151929;
+  --ink: #f7f8ff;
+  --muted: #abb2c9;
+  --accent: #a5afff;
+  --wash: #282f55;
+  --line: #2f344f;
+  --dark: #f0f3ff;
+  --onDark: #0e1120;
+  --tone: #1c2034;
+  --onAccent: #11142a;
+  --shadow: #0002;
+  --gold: #50e1fe;
+  --blue: #3343d6;
+  --hi: #8077ff;
+  --brand-filter: brightness(1.9) saturate(0.8);
+  --glaze: #202658;
+}
