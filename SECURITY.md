@@ -4,7 +4,7 @@
 
 ## Reporting an issue privately
 
-Open the [maintainer’s portfolio](https://rohithanumansai.me/), choose **Get in touch** and email the listed contact with the subject **habitnest security report**. If you have repository access, use this same private channel for sensitive reports.
+Open the [maintainer’s portfolio](https://thisboy.tech/), choose **Get in touch** and email the listed contact with the subject **habitnest security report**. If you have repository access, use this same private channel for sensitive reports.
 
 Please include
 
