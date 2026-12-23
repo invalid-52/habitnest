@@ -1,8 +1,10 @@
 """Browser checks for personalization, time, offline operation and routine controls."""
 
 import argparse
+import json
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -169,6 +171,60 @@ def check_routine(browser, url):
     )
 
 
+def check_policies(browser, url):
+    page = browser.new_page(
+        viewport={"width": 320, "height": 760}, reduced_motion="reduce"
+    )
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    requests = []
+    page.context.on("request", lambda req: requests.append((req.method, req.url)))
+    response = page.goto(url, wait_until="networkidle")
+    assert response.ok
+    hosting = json.loads(Path("vercel.json").read_text(encoding="utf-8"))
+    headers = next(
+        rule["headers"] for rule in hosting["headers"] if rule["source"] == "/(.*)"
+    )
+    for header in headers:
+        assert response.headers.get(header["key"].lower()) == header["value"], header[
+            "key"
+        ]
+    for label in ("Privacy", "Security", "Licenses"):
+        page.get_by_role("link", name=label, exact=True).click()
+        page.reload(wait_until="networkidle")
+        expect(page.locator("h1")).to_have_text(label + ".")
+        expect(page.get_by_role("dialog")).to_have_count(0)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    expect(page.locator("main pre").first).to_contain_text(
+        "RHLIVERSE (original contributions only)"
+    )
+    expect(page.locator("main details")).to_have_count(7)
+    for notice in page.locator("main details").all():
+        notice.locator("summary").click()
+        expect(notice.locator("pre")).to_be_visible()
+        assert len(notice.locator("pre").inner_text()) > 500
+    assert page.evaluate("localStorage.getItem('habitnest.v2')") is None
+    page.get_by_role("link", name="Home", exact=True).click()
+    page.get_by_role("link", name="Open tracker", exact=True).first.click()
+    page.get_by_label("What should we call you?").fill("ExamplePerson")
+    page.get_by_role("button", name="Continue").click()
+    page.get_by_role("link", name="Journal", exact=True).click()
+    page.get_by_role("textbox").fill("ExampleReflection")
+    page.get_by_role("button", name="Save reflection").click()
+    expect(page.locator(".toast")).to_contain_text("Reflection saved")
+    assert not errors, errors
+    for method, address in requests:
+        assert method == "GET" and urlsplit(address).netloc == urlsplit(url).netloc, (
+            address
+        )
+        assert "ExamplePerson" not in address and "ExampleReflection" not in address
+    page.close()
+    print(
+        "Passed site headers, policy routes, MIT and seven notices, and local-only journal save"
+    )
+
+
 def check_standalone(browser, path):
     page = browser.new_page(offline=True, reduced_motion="reduce")
     external = []
@@ -181,6 +237,9 @@ def check_standalone(browser, path):
     page.on("pageerror", lambda err: external.append(str(err)))
     page.goto(path.resolve().as_uri(), wait_until="networkidle")
     check_assets(page)
+    page.get_by_role("link", name="Licenses", exact=True).click()
+    expect(page.locator("main details")).to_have_count(7)
+    page.get_by_role("link", name="Home", exact=True).click()
     page.get_by_role("link", name="Try the demo").click()
     page.get_by_role("button", name="Complete Drink water").click()
     expect(page.locator(".summary .ring")).to_have_text("80%")
@@ -199,6 +258,7 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         check_standalone(browser, args.standalone)
+        check_policies(browser, args.url)
         check_clock(browser, args.url)
         check_routine(browser, args.url)
         browser.close()

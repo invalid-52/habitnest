@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Moved the [website](https://habitnestt.vercel.app/) and [interactive demo](https://habitnestt.vercel.app/#demo/today) to the new production address. Transfer records between addresses using a JSON backup.
+- Added [privacy](PRIVACY.md), [security](SECURITY.md) and [license](LICENSE) information to the repository and website. The MIT terms apply to original RHLIVERSE contributions.
+- Restricted browser permissions and resource loading, blocked embedding and added dependency auditing to CI.
+
 ## [1.0.0](https://github.com/invalid-52/habitnest/releases/tag/v1.0.0) · 2026-12-23
 
 **Find your rhythm.** The first stable release of habitnest by RHLIVERSE.

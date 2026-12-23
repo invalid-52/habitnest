@@ -80,9 +80,22 @@ export function Brand() {
   )
 }
 export function Footer() {
+  const keepDraft = location.hash.endsWith('journal')
   return (
     <footer className="wrap foot">
       <Brand />
+      <nav className="policies" aria-label="Site information">
+        {['Privacy', 'Security', 'Licenses'].map((label) => (
+          <a
+            key={label}
+            href={'#' + label.toLowerCase()}
+            target={keepDraft ? '_blank' : undefined}
+            rel="noopener noreferrer"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
       <span>
         Made by <b>RHLIVERSE</b>
       </span>

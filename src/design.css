@@ -437,6 +437,55 @@ nav,
 .site .foot {
   margin-top: 28px;
 }
+.foot .policies {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.policies a {
+  padding-block: 10px;
+}
+.policies a:hover,
+.policy a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wrap.policy {
+  max-width: 720px;
+  padding: 40px 0;
+  line-height: 1.75;
+}
+.policy h1 {
+  margin: 12px 0 22px;
+  font-size: clamp(44px, 8vw, 72px);
+}
+.policy h2 {
+  margin: 34px 0 10px;
+  font-size: 26px;
+}
+.policy p + p,
+.policy p + details {
+  margin-top: 14px;
+}
+.policy pre {
+  white-space: pre-wrap;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--paper);
+  font: 13px/1.7 var(--mono);
+}
+@media (max-width: 740px) {
+  .foot {
+    flex-wrap: wrap;
+  }
+  .foot .policies {
+    order: 1;
+    width: 100%;
+  }
+}
 @keyframes beat {
   to {
     transform: scaleY(0.4);

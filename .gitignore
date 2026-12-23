@@ -28,9 +28,9 @@ secrets/
 
 # Exports, original handoff and generated release artifacts
 /habitnest-Preview.html
-/habitnest-*.json
-/check-ins-*.csv
-/habitnest-weekly-*.png
+habitnest-*.json
+check-ins-*.csv
+habitnest-weekly-*.png
 /habitnest-*-Prompt.md
 /handoff/original/
 /handoff/previews/

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Landing from './Landing'
 import Tracker from './Tracker'
+import Policies from './Policies'
 import { fresh, readLocal, KEY, validate, demoData, localClock } from './model'
 import { Welcome } from './Editors'
 
@@ -23,6 +24,9 @@ function load() {
   }
 }
 function routeInfo() {
+  if (['#privacy', '#security', '#licenses'].includes(location.hash)) {
+    return { demo: false, route: location.hash.slice(1) }
+  }
   const match = location.hash.match(/^#(demo\/)?(today|insights|journal|new)$/)
   return { demo: !!match?.[1], route: match?.[2] || 'home' }
 }
@@ -177,6 +181,8 @@ export default function App() {
           {...{ sample, setSample, today, theme, changeTheme }}
           hasData={personal.habits.length > 0}
         />
+      ) : ['privacy', 'security', 'licenses'].includes(route) ? (
+        <Policies route={route} />
       ) : welcome && !demo ? (
         <Welcome finish={finishWelcome} />
       ) : (

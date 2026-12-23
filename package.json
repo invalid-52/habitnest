@@ -1,6 +1,8 @@
 {
   "name": "habitnest",
   "private": true,
+  "license": "MIT",
+  "homepage": "https://habitnestt.vercel.app/",
   "version": "1.0.0",
   "type": "module",
   "scripts": {

@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
+import hosting from './vercel.json'
 
 // Cache the exact Vite bundles, even when the first visit is the last online one.
 function offlineShell() {
@@ -32,5 +33,12 @@ function offlineShell() {
 export default defineConfig({
   base: './',
   css: { postcss: { plugins: [] } },
+  preview: {
+    headers: Object.fromEntries(
+      hosting.headers
+        .find((rule) => rule.source === '/(.*)')
+        .headers.map(({ key, value }) => [key, value]),
+    ),
+  },
   plugins: [react(), offlineShell()],
 })
